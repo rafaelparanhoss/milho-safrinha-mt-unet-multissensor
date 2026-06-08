@@ -1,0 +1,65 @@
+project:
+  name: milho_safrinha_unet2d_input25
+  target_class: second_crop_maize
+  year: 2023
+  region: Mato Grosso, Brazil
+
+input_dir: external_artifacts/input25/
+c10_dir: external_artifacts/c10_agricultural_mask/
+samples_base_gpkg: external_artifacts/samples/samples_base.gpkg
+samples_split_gpkg: external_artifacts/samples/samples_split.gpkg
+samples_supplemental_gpkg: external_artifacts/samples/supplemental_training_samples.gpkg
+samples_final_gpkg: working/samples/samples_final.gpkg
+gt_dir: working/gt/
+shards_dir: working/shards/
+manifest_dir: working/metadata/
+checkpoints_dir: working/checkpoints/
+probability_dir: working/probability_tiles/
+results_dir: results/
+
+class_field: class
+split_field: split
+ignore_value: 255
+scale_u16: 10000.0
+patch_size: 256
+min_pos_pixels: 200
+min_neg_pixels: 200
+max_tries_per_tile: 4000
+shard_size: 32
+seed: 42
+
+patch_targets:
+  train: 3000
+  test: 600
+  val: 600
+
+model:
+  architecture: unet2d
+  input_channels: 25
+  output_channels: 1
+  base_channels: 32
+
+train_unet2d:
+  input_channels: 25
+  batch_size: 4
+  epochs: 3
+  learning_rate: 1.0e-05
+  weight_decay: 0.0001
+  base_channels: 32
+  seed: 42
+  ignore_value: 255
+  loss: bce_dice
+  bce_weight: 1.0
+  dice_weight: 0.3
+  threshold: 0.5
+  device: auto
+  save_best_metric: val_f1
+  use_amp: false
+  grad_clip_norm: 0.5
+  stop_on_nan: true
+
+postprocessing:
+  selected_threshold: 0.25
+  pixel_area_m2: 900
+  reference_area_ha: 7357929
+  measured_area_ha: 7287062.67

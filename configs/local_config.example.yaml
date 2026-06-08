@@ -1,0 +1,11 @@
+input_dir: external_artifacts/input25/
+c10_dir: external_artifacts/c10_agricultural_mask/
+samples_base_gpkg: external_artifacts/samples/samples_base.gpkg
+samples_split_gpkg: external_artifacts/samples/samples_split.gpkg
+samples_supplemental_gpkg: external_artifacts/samples/supplemental_training_samples.gpkg
+samples_final_gpkg: working/samples/samples_final.gpkg
+gt_dir: working/gt/
+shards_dir: working/shards/
+manifest_dir: working/metadata/
+probability_dir: working/probability_tiles/
+results_dir: results/

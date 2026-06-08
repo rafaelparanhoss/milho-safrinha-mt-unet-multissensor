@@ -1,0 +1,34 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Heavy and external artifacts
+external_artifacts/
+/data/
+outputs/
+results/
+work/
+*.tif
+*.tiff
+*.npz
+*.h5
+*.ckpt
+*.pt
+*.pth
+*.npy
+*.joblib
+*.pkl
+*.zip
+*.rar
+*.7z
+*.gpkg
+*.aux.xml
+
+# Private and local settings
+.vscode/
+.env
+local_config*.yaml
+private_*.csv
+!configs/local_config.example.yaml
